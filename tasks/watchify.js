@@ -21,9 +21,9 @@ module.exports = function(grunt) {
         destPath = path.dirname(path.resolve(outfile)),
         w;
 
-    if (!grunt.file.exists(destPath)) {
+    try {
       grunt.file.mkdir(destPath);
-    }
+    } catch (e) {}
 
     var options = self.options({
       detectGlobals: true,
